@@ -11,12 +11,12 @@ RUN echo -e "Types: deb\nURIs: http://deb.debian.org/debian\nSuites: bookworm bo
   && ((export | grep TARGETPLATFORM) || (echo "Missing TARGETPLATFORM" && exit 1)) \
   && ( \
     export ARCH=$(echo $TARGETPLATFORM | cut -d '/' -f2) \
-      && curl -O "https://ftp.debian.org/debian/pool/main/c/chromium/chromium-common_150.0.7871.100-1~deb12u1_$ARCH.deb" \
-      && curl -O "https://ftp.debian.org/debian/pool/main/c/chromium/chromium_150.0.7871.100-1~deb12u1_$ARCH.deb" \
-      && curl -O "https://ftp.debian.org/debian/pool/main/c/chromium/chromium-driver_150.0.7871.100-1~deb12u1_$ARCH.deb" \
-      && dpkg -i chromium-common_150.0.7871.100-1~deb12u1_$ARCH.deb || true \
-      && dpkg -i chromium_150.0.7871.100-1~deb12u1_$ARCH.deb || true \
-      && dpkg -i chromium-driver_150.0.7871.100-1~deb12u1_$ARCH.deb || true \
+      && curl -O "https://security.debian.org/debian-security/pool/updates/main/c/chromium/chromium-common_155.0.8059.39-1~deb12u1_$ARCH.deb" \
+      && curl -O "https://security.debian.org/debian-security/pool/updates/main/c/chromium/chromium_155.0.8059.39-1~deb12u1_$ARCH.deb" \
+      && curl -O "https://security.debian.org/debian-security/pool/updates/main/c/chromium/chromium-driver_155.0.8059.39-1~deb12u1_$ARCH.deb" \
+      && dpkg -i chromium-common_155.0.8059.39-1~deb12u1_$ARCH.deb || true \
+      && dpkg -i chromium_155.0.8059.39-1~deb12u1_$ARCH.deb || true \
+      && dpkg -i chromium-driver_155.0.8059.39-1~deb12u1_$ARCH.deb || true \
       && apt install --fix-broken -y \
       && apt clean \
       && rm -rf /var/liexpb/apt/lists/* /tmp/* \
